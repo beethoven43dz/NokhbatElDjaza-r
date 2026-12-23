@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نُخبة الجزائر | شحن الألعاب ومنتجات AliExpress & Temu</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0f19',
+                        cardbg: 'rgba(17, 24, 39, 0.72)',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3d474',
+                            dark: '#9f7d1c',
+                        },
+                        cyanx: {
+                            DEFAULT: '#06b6d4',
+                            glow: '#22d3ee',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.25)',
+                        'cyan-glow': '0 0 25px rgba(6, 182, 212, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom luxury styling & scrollbar */
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(17, 24, 39, 0.70);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-gold {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.10), rgba(17, 24, 39, 0.85));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.30);
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3d474 0%, #d4af37 50%, #aa831e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c354 0%, #d4af37 60%, #b38e22 100%);
+            color: #0b0f19;
+            font-weight: 800;
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #273248;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Toast animation */
+        @keyframes slideInToast {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-anim {
+            animation: slideInToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold to-amber-700 flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-obsidian text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-xl font-black text-gold-gradient tracking-tight">نُخبة الجزائر</span>
+                        <span class="block text-[11px] text-cyanx font-semibold tracking-wide">شحن الألعاب • AliExpress & Temu</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-bold text-gray-300">
+                    <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#catalog" onclick="setCategory('games')" class="hover:text-gold transition-colors">شحن الألعاب</a>
+                    <a href="#catalog" onclick="setCategory('imports')" class="hover:text-cyanx transition-colors">منتجات AliExpress & Temu</a>
+                    <a href="#order-by-link" class="hover:text-gold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-link text-cyanx"></i>
+                        طلب منتج بالرابط
+                    </a>
+                </nav>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm relative">
+                    <input id="searchInput" type="text" placeholder="ابحث عن كوينز، شدات، سماعات..."
+                        oninput="handleSearch(this.value)"
+                        class="w-full bg-white/5 border border-white/10 focus:border-gold rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-gray-400 outline-none transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <!-- Right Actions: Admin & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Quick Admin Dashboard Button -->
+                    <button onclick="openAdminModal()" title="لوحة صاحب المتجر"
+                        class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-gold transition-all flex items-center gap-2 text-xs font-bold">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="hidden sm:inline">لوحة التحكم</span>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button onclick="openCart()" class="relative btn-gold px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm shadow-lg">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cartCountBadge" class="absolute -top-2 -left-2 min-w-[22px] h-[22px] px-1 rounded-full bg-cyanx text-obsidian text-xs font-black flex items-center justify-center border-2 border-obsidian">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search & Quick Nav -->
+            <div class="md:hidden pb-3 space-y-2.5">
+                <div class="relative">
+                    <input type="text" placeholder="ابحث عن لعبة أو منتج..."
+                        oninput="handleSearch(this.value)"
+                        class="w-full bg-white/5 border border-white/10 focus:border-gold rounded-xl py-2 pr-10 pl-4 text-sm text-white placeholder-gray-400 outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-bold whitespace-nowrap">
+                    <a href="#home" class="px-3 py-1.5 rounded-lg bg-white/5 text-gray-200">الرئيسية</a>
+                    <a href="#catalog" onclick="setCategory('games')" class="px-3 py-1.5 rounded-lg bg-white/5 text-gold">شحن الألعاب</a>
+                    <a href="#catalog" onclick="setCategory('imports')" class="px-3 py-1.5 rounded-lg bg-white/5 text-cyanx">AliExpress & Temu</a>
+                    <a href="#order-by-link" class="px-3 py-1.5 rounded-lg bg-cyanx/15 text-cyanx border border-cyanx/30">طلب بالرابط</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-10 pb-14 lg:pt-16 lg:pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-gold text-gold text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        متاح الآن في جميع ولايات الجزائر (58 ولاية)
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.2] tracking-tight">
+                        وجهتك الأولى لـ
+                        <span class="text-gold-gradient">شحن الألعاب</span>
+                        والتسوق من
+                        <span class="text-cyanx">AliExpress & Temu</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        شحن فوري ومضمون لكوينز وحسابات <strong class="text-white">eFootball</strong>، جواهر Free Fire، شدات PUBG، مع خدمة استيراد وطلب أي منتج من <strong class="text-gold">AliExpress</strong> و <strong class="text-cyanx">Temu</strong> بالدينار الجزائري عبر <strong class="text-white">بريدي موب (BaridiMob)</strong> و <strong class="text-white">CCP</strong>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalog" onclick="setCategory('games')" class="btn-gold px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 shadow-gold-glow">
+                            <i class="fa-solid fa-gamepad text-lg"></i>
+                            تصفح باقات الشحن
+                        </a>
+                        <a href="#order-by-link" class="px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-cyanx/15 hover:bg-cyanx/25 text-cyanx border border-cyanx/40 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-lg"></i>
+                            احسب واطلب بالرابط
+                        </a>
+                    </div>
+
+                    <!-- Payment & Trust Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4 text-xs font-bold text-gray-300">
+                        <span class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                            <i class="fa-solid fa-building-columns text-gold"></i> BaridiMob / CCP
+                        </span>
+                        <span class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                            <i class="fa-solid fa-bolt text-cyanx"></i> تسليم فوري للشحن
+                        </span>
+                        <span class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> ضمان وموثوقية 100%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hero Highlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-gold rounded-3xl p-6 sm:p-7 space-y-5 relative shadow-gold-glow">
+                        <div class="absolute -top-3 -left-3 bg-gradient-to-r from-cyanx to-blue-600 text-obsidian text-xs font-black px-3.5 py-1 rounded-full shadow-lg">
+                            الأكثر طلباً اليوم
+                        </div>
+
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white">خدمات يومية سريعة</h3>
+                                <p class="text-xs text-gray-400">سعر الصرف اليوم قابل للتعديل من لوحة التحكم</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-gold/15 flex items-center justify-center text-gold text-xl">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-obsidian/70 rounded-2xl p-4 border border-white/5">
+                                <i class="fa-solid fa-coins text-gold text-2xl mb-2"></i>
+                                <div class="text-sm font-bold text-white">eFootball</div>
+                                <div class="text-[11px] text-gray-400">كوينز + حسابات جاهزة</div>
+                            </div>
+                            <div class="bg-obsidian/70 rounded-2xl p-4 border border-white/5">
+                                <i class="fa-solid fa-gem text-cyanx text-2xl mb-2"></i>
+                                <div class="text-sm font-bold text-white">Free Fire & PUBG</div>
+                                <div class="text-[11px] text-gray-400">شحن بالـ ID في دقائق</div>
+                            </div>
+                            <div class="bg-obsidian/70 rounded-2xl p-4 border border-white/5">
+                                <i class="fa-solid fa-bag-shopping text-orange-400 text-2xl mb-2"></i>
+                                <div class="text-sm font-bold text-white">AliExpress</div>
+                                <div class="text-[11px] text-gray-400">إلكترونيات وإكسسوارات</div>
+                            </div>
+                            <div class="bg-obsidian/70 rounded-2xl p-4 border border-white/5">
+                                <i class="fa-solid fa-box-open text-amber-400 text-2xl mb-2"></i>
+                                <div class="text-sm font-bold text-white">Temu</div>
+                                <div class="text-[11px] text-gray-400">طلب مباشر بأفضل سعر</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 flex items-center justify-between text-xs sm:text-sm">
+                            <div class="flex items-center gap-2 text-emerald-300 font-bold">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                طلب مباشر ودعم عبر واتساب
+                            </div>
+                            <span class="text-white font-black" id="heroRateBadge">1$ = 265 دج</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS & SERVICES CATALOG ==================== -->
+    <section id="catalog" class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Category Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gold inline-block"></span>
+                        الكتالوج والباقات المتوفرة
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">اختر الباقة أو المنتج وأضفه إلى السلة لإتمام الطلب بسهولة</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2" id="categoryTabs">
+                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gold text-obsidian shadow-gold-glow">
+                        الكل
+                    </button>
+                    <button onclick="setCategory('games')" data-cat="games" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                        <i class="fa-solid fa-gamepad ml-1"></i> شحن الألعاب
+                    </button>
+                    <button onclick="setCategory('efootball')" data-cat="efootball" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                        <i class="fa-solid fa-futbol ml-1"></i> حسابات وكوينز eFootball
+                    </button>
+                    <button onclick="setCategory('imports')" data-cat="imports" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                        <i class="fa-solid fa-globe ml-1"></i> AliExpress & Temu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Dynamically rendered by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16 glass rounded-3xl mt-6">
+                <i class="fa-solid fa-box-open text-5xl text-gray-600 mb-3"></i>
+                <p class="text-lg font-bold text-gray-300">لا توجد نتائج مطابقة لبحثك</p>
+                <p class="text-sm text-gray-500 mt-1">جرب البحث بكلمة أخرى أو تصفح جميع الفئات</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ORDER BY LINK CALCULATOR ==================== -->
+    <section id="order-by-link" class="py-16 border-t border-white/5 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-gold rounded-3xl p-6 sm:p-10 shadow-gold-glow">
+                
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyanx/15 text-cyanx border border-cyanx/30 text-xs font-bold mb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> خدمة الاستيراد بالطلب
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">
+                        اطلب أي منتج من <span class="text-orange-400">AliExpress</span> أو <span class="text-amber-400">Temu</span>
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base mt-2">
+                        الصق رابط المنتج وأدخل سعره بالدولار أو اليورو لتحصل فوراً على السعر التقديري بالدينار الجزائري شامل العمولة.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Form Inputs -->
+                    <div class="md:col-span-7 space-y-4">
+                        <!-- Platform Selection -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">اختر المنصة</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" onclick="selectCalcPlatform('AliExpress')" id="platAli"
+                                    class="py-3 px-4 rounded-xl border-2 border-orange-500 bg-orange-500/15 text-orange-300 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                                    <i class="fa-solid fa-bag-shopping"></i> AliExpress
+                                </button>
+                                <button type="button" onclick="selectCalcPlatform('Temu')" id="platTemu"
+                                    class="py-3 px-4 rounded-xl border border-white/10 bg-white/5 text-gray-300 font-bold text-sm flex items-center justify-center gap-2 transition-all hover:bg-white/10">
+                                    <i class="fa-solid fa-box"></i> Temu
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product Link -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">رابط المنتج (URL)</label>
+                            <input id="calcLink" type="url" placeholder="https://www.aliexpress.com/item/..."
+                                class="w-full bg-obsidian/80 border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none ltr text-left">
+                        </div>
+
+                        <!-- Product Name / Note -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">اسم المنتج أو المواصفات (اللون / المقاس)</label>
+                            <input id="calcName" type="text" placeholder="مثال: ساعة ذكية سوداء، حجم 45mm..."
+                                class="w-full bg-obsidian/80 border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none">
+                        </div>
+
+                        <!-- Price & Currency -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs font-bold text-gray-300 mb-1.5">سعر المنتج (+ الشحن إن وجد)</label>
+                                <input id="calcPrice" type="number" step="0.01" min="0" value="10" oninput="calculateImportPrice()"
+                                    class="w-full bg-obsidian/80 border border-white/15 focus:border-cyanx rounded-xl px-4 py-3 text-base font-bold text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-300 mb-1.5">العملة</label>
+                                <select id="calcCurrency" onchange="calculateImportPrice()"
+                                    class="w-full bg-obsidian/80 border border-white/15 focus:border-cyanx rounded-xl px-3 py-3 text-sm font-bold text-white outline-none">
+                                    <option value="USD">دولار ($)</option>
+                                    <option value="EUR">يورو (€)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Price Summary Box -->
+                    <div class="md:col-span-5 bg-obsidian/90 border border-white/10 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-gray-400 border-b border-white/10 pb-3">
+                            <span>تفاصيل الحساب التقديري</span>
+                            <span id="calcPlatformBadge" class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 font-bold">AliExpress</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">سعر الصرف المعتمد:</span>
+                                <span id="displayRate" class="font-bold text-white">265 دج / $</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">قيمة المنتج بالدينار:</span>
+                                <span id="displayBaseDzd" class="font-bold text-gray-200">2,650 دج</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">عمولة الخدمة والوساطة:</span>
+                                <span id="displayFeeDzd" class="font-bold text-cyanx">400 دج</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-4 flex items-center justify-between">
+                            <span class="text-sm font-bold text-gray-300">المجموع التقديري:</span>
+                            <span id="displayTotalDzd" class="text-2xl font-black text-gold-gradient">3,050 دج</span>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <button onclick="addCustomLinkToCart()" class="w-full btn-gold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                أضف الطلب إلى السلة
+                            </button>
+                            <button onclick="sendCustomLinkWhatsApp()" class="w-full py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                أرسل الرابط عبر واتساب
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-center text-gray-500">* السعر النهائي يؤكد عبر واتساب حسب التخفيضات المتوفرة لحظة الطلب.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="mt-auto border-t border-white/10 bg-obsidian/95 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Trust Badges Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                <div class="glass rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 text-gold flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">تسليم سريع وموثوق</h4>
+                        <p class="text-xs text-gray-400">شحن الألعاب في دقائق عبر الـ ID</p>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyanx/15 text-cyanx flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">دعم متواصل 24/7</h4>
+                        <p class="text-xs text-gray-400">مرافقة كاملة حتى وصول طلبك</p>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">دفع آمن ومحلي</h4>
+                        <p class="text-xs text-gray-400">بريدي موب (BaridiMob)، CCP أو عند الاستلام</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm text-gray-400">
+                <div class="flex items-center gap-3">
+                    <span class="font-black text-gold-gradient text-lg">نُخبة الجزائر</span>
+                    <span class="text-gray-600">|</span>
+                    <span>© <span id="yearNow"></span> جميع الحقوق محفوظة</span>
+                </div>
+
+                <!-- Social & Contact Links -->
+                <div class="flex items-center gap-3">
+                    <a id="footerWhatsapp" href="https://wa.me/213660000000" target="_blank"
+                        class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/" target="_blank"
+                        class="w-10 h-10 rounded-xl bg-white/5 text-white hover:bg-white/20 flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                    <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-300 hover:text-gold transition-all">
+                        <i class="fa-solid fa-lock ml-1"></i> إدارة المتجر
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SHOPPING CART DRAWER / MODAL ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeCart()"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute top-0 left-0 h-full w-full max-w-md bg-[#0f1523] border-r border-white/10 shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-gold"></i>
+                    سلة المشتريات
+                </h3>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5">
+                <!-- Cart Items List -->
+                <div id="cartItemsContainer" class="space-y-3">
+                    <!-- Dynamic -->
+                </div>
+
+                <!-- Checkout Form (Shown when cart has items) -->
+                <div id="checkoutFormSection" class="hidden space-y-3.5 pt-4 border-t border-white/10">
+                    <h4 class="font-bold text-gold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        معلومات إتمام الطلب
+                    </h4>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">الاسم الكامل *</label>
+                        <input id="custName" type="text" placeholder="أدخل اسمك ولقبك"
+                            class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">رقم الهاتف *</label>
+                            <input id="custPhone" type="tel" placeholder="05 / 06 / 07 ..."
+                                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none text-left">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الولاية *</label>
+                            <select id="custWilaya" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-2.5 py-2.5 text-sm text-white outline-none">
+                                <!-- Filled by JS with Algerian Wilayas -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Player ID field shown only if cart has a game top-up -->
+                    <div id="playerIdWrapper" class="hidden">
+                        <label class="block text-xs text-cyanx font-bold mb-1">معرّف اللاعب (Player ID / Konami ID) *</label>
+                        <input id="custPlayerId" type="text" placeholder="مثال: 5123456789 أو رابط الحساب"
+                            class="w-full bg-cyanx/10 border border-cyanx/40 focus:border-cyanx rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">طريقة الدفع المفضلة</label>
+                        <select id="custPayment" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <option value="BaridiMob (بريدي موب)">BaridiMob (بريدي موب)</option>
+                            <option value="CCP (الحساب البريدي)">CCP (الحساب البريدي)</option>
+                            <option value="الدفع عند الاستلام (للمنتجات المتوفرة)">الدفع عند الاستلام (للمنتجات المتوفرة)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Summary & Checkout Button -->
+            <div class="p-5 border-t border-white/10 bg-obsidian/90 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-300 font-bold">المجموع الكلي:</span>
+                    <span id="cartSubtotal" class="text-xl font-black text-gold-gradient">0 دج</span>
+                </div>
+                <button onclick="submitOrderViaWhatsApp()" id="checkoutBtn" disabled
+                    class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-all flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    إرسال الطلب عبر واتساب وحفظه
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN / STORE OWNER DASHBOARD MODAL ==================== -->
+    <div id="adminOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAdminModal()"></div>
+        <div class="relative w-full max-w-4xl max-h-[90vh] bg-[#0f1523] border border-gold/30 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-white/10 flex items-center justify-between bg-obsidian/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white">لوحة تحكم صاحب المتجر</h3>
+                        <p class="text-xs text-gray-400">إدارة الأسعار، إضافة منتجات، ومتابعة الطلبات (محفوظة في متصفحك)</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-white/10 px-5 gap-4 bg-obsidian/40 text-xs sm:text-sm font-bold">
+                <button onclick="switchAdminTab('settings')" id="admTabSettings" class="py-3 border-b-2 border-gold text-gold">الإعدادات وسعر الصرف</button>
+                <button onclick="switchAdminTab('addProduct')" id="admTabAdd" class="py-3 border-b-2 border-transparent text-gray-400 hover:text-white">إضافة منتج / باقة</button>
+                <button onclick="switchAdminTab('orders')" id="admTabOrders" class="py-3 border-b-2 border-transparent text-gray-400 hover:text-white">الطلبات المستلمة (<span id="ordersCountBadge">0</span>)</button>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto p-5">
+                
+                <!-- Tab 1: Settings -->
+                <div id="admContentSettings" class="space-y-4 max-w-lg">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">رقم واتساب المتجر (بالرمز الدولي بدون +)</label>
+                        <input id="setWhatsapp" type="text" placeholder="213660000000"
+                            class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none text-left">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">سعر الدولار ($) بالدج</label>
+                            <input id="setUsdRate" type="number" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1.5">سعر اليورو (€) بالدج</label>
+                            <input id="setEurRate" type="number" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">عمولة الوساطة الافتراضية (دج)</label>
+                        <input id="setFeeDzd" type="number" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <button onclick="saveStoreSettings()" class="btn-gold px-6 py-2.5 rounded-xl text-sm">
+                        <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الإعدادات
+                    </button>
+                </div>
+
+                <!-- Tab 2: Add Product -->
+                <div id="admContentAdd" class="hidden space-y-4 max-w-xl">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1">اسم المنتج أو الباقة *</label>
+                            <input id="newProdTitle" type="text" placeholder="مثال: 660 شدة ببجي"
+                                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1">السعر بالدينار (دج) *</label>
+                            <input id="newProdPrice" type="number" placeholder="2500"
+                                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1">القسم</label>
+                            <select id="newProdCat" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                                <option value="games">شحن الألعاب</option>
+                                <option value="efootball">eFootball (كوينز / حسابات)</option>
+                                <option value="imports">منتجات AliExpress & Temu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-1">شارة / مصدر (اختياري)</label>
+                            <input id="newProdBadge" type="text" placeholder="مثال: AliExpress أو تسليم فوري"
+                                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1">وصف قصير</label>
+                        <input id="newProdDesc" type="text" placeholder="تفاصيل مختصرة عن المنتج أو طريقة التسليم"
+                            class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <button onclick="addNewProduct()" class="btn-gold px-6 py-2.5 rounded-xl text-sm">
+                        <i class="fa-solid fa-plus ml-1"></i> إضافة إلى المتجر
+                    </button>
+                </div>
+
+                <!-- Tab 3: Orders List -->
+                <div id="admContentOrders" class="hidden space-y-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-gray-400">سجل الطلبات التي أرسلت عبر الموقع</span>
+                        <button onclick="clearAllOrders()" class="text-xs text-rose-400 hover:text-rose-300 font-bold">
+                            <i class="fa-solid fa-trash-can ml-1"></i> مسح السجل
+                        </button>
+                    </div>
+                    <div id="adminOrdersList" class="space-y-3">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // -------- 1. Algerian Wilayas List --------
+        const WILAYAS = [
+            "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة", "06 - بجاية", "07 - بسكرة", "08 - بشار",
+            "09 - البليدة", "10 - البويرة", "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو", "16 - الجزائر",
+            "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة", "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة",
+            "25 - قسنطينة", "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة", "31 - وهران", "32 - البيض",
+            "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس", "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+            "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة", "46 - عين تموشنت", "47 - غرداية", "48 - غليزان",
+            "49 - تيميمون", "50 - برج باجي مختار", "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت", "56 - جانت",
+            "57 - المغير", "58 - المنيعة"
+        ];
+
+        // -------- 2. Default Products & Settings --------
+        const DEFAULT_SETTINGS = {
+            whatsapp: '213660000000',
+            usdRate: 265,
+            eurRate: 285,
+            feeDzd: 400
+        };
+
+        const DEFAULT_PRODUCTS = [
+            // eFootball
+            { id: 'ef-1040', title: '1040 كوينز eFootball', category: 'efootball', badge: 'الأكثر مبيعاً', badgeColor: 'gold', icon: 'fa-coins', price: 2400, desc: 'شحن رسمي ومضمون لحسابك بدون خطر حظر.' },
+            { id: 'ef-2130', title: '2130 كوينز eFootball', category: 'efootball', badge: 'عرض خاص', badgeColor: 'gold', icon: 'fa-coins', price: 4600, desc: 'توفير أفضل عند شحن باقة 2130 كوينز.' },
+            { id: 'ef-3250', title: '3250 كوينز eFootball', category: 'efootball', badge: 'VIP', badgeColor: 'gold', icon: 'fa-crown', price: 6800, desc: 'مثالية لتفتيح بكجات الأساطير والإيبيك.' },
+            { id: 'ef-acc', title: 'حساب eFootball جاهز (قوة 3120+)', category: 'efootball', badge: 'حساب موثوق', badgeColor: 'emerald', icon: 'fa-user-shield', price: 4500, desc: 'تشكيلة قوية مع لاعبين إيبيك وإيميل أساسي قابل للتغيير.' },
+            // Games Top-Up
+            { id: 'ff-520', title: '520 جوهرة Free Fire', category: 'games', badge: 'شحن بالـ ID', badgeColor: 'cyan', icon: 'fa-gem', price: 1350, desc: 'شحن فوري عن طريق معرّف اللاعب خلال دقائق.' },
+            { id: 'ff-1060', title: '1060 جوهرة Free Fire', category: 'games', badge: 'شحن بالـ ID', badgeColor: 'cyan', icon: 'fa-gem', price: 2650, desc: 'تسليم سريع مع بونص الجواهر الإضافية.' },
+            { id: 'pubg-660', title: '660 شدة PUBG Mobile UC', category: 'games', badge: 'شحن فوري', badgeColor: 'cyan', icon: 'fa-crosshairs', price: 2600, desc: 'شحن آمن بالـ ID لتفعيل الرويال باس.' },
+            { id: 'ps-10', title: 'بطاقة PlayStation / Steam (10$)', category: 'games', badge: 'كود رقمي', badgeColor: 'purple', icon: 'fa-gamepad', price: 2700, desc: 'كود أصلي يُرسل فوراً عبر واتساب.' },
+            // AliExpress & Temu Products
+            { id: 'imp-tws', title: 'سماعات بلوتوث لاسلكية Lenovo TWS', category: 'imports', badge: 'AliExpress', badgeColor: 'orange', icon: 'fa-headphones', price: 3200, desc: 'عزل ضوضاء جيد وصوت نقي مع علبة شحن.' },
+            { id: 'imp-cooler', title: 'مبرد هاتف للألعاب + أزرار تحكم', category: 'imports', badge: 'Temu', badgeColor: 'amber', icon: 'fa-fan', price: 2900, desc: 'تبريد فوري لهواتف ببجي وفري فاير أثناء اللعب.' },
+            { id: 'imp-watch', title: 'ساعة ذكية رياضية Ultra 9', category: 'imports', badge: 'AliExpress', badgeColor: 'orange', icon: 'fa-clock', price: 4800, desc: 'شاشة كبيرة عالية الدقة مع ميزة المكالمات.' },
+            { id: 'imp-led', title: 'شريط إضاءة RGB LED للغرفة (5م)', category: 'imports', badge: 'Temu', badgeColor: 'amber', icon: 'fa-lightbulb', price: 1950, desc: 'تحكم بالريموت أو الهاتف لتزيين السيت أب.' }
+        ];
+
+        // -------- 3. State Management (localStorage) --------
+        let settings = JSON.parse(localStorage.getItem('nukhba_settings')) || DEFAULT_SETTINGS;
+        let products = JSON.parse(localStorage.getItem('nukhba_products')) || DEFAULT_PRODUCTS;
+        let cart = JSON.parse(localStorage.getItem('nukhba_cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('nukhba_orders')) || [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let calcPlatform = 'AliExpress';
+
+        // -------- 4. Initialization --------
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('yearNow').textContent = new Date().getFullYear();
+            populateWilayas();
+            applySettingsUI();
+            renderProducts();
+            updateCartUI();
+            calculateImportPrice();
+            updateOrdersCountBadge();
+        });
+
+        function populateWilayas() {
+            const sel = document.getElementById('custWilaya');
+            sel.innerHTML = WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('');
+            sel.value = "43 - ميلة";
+        }
+
+        function applySettingsUI() {
+            document.getElementById('heroRateBadge').textContent = `1$ = ${settings.usdRate} دج`;
+            document.getElementById('footerWhatsapp').href = `https://wa.me/${settings.whatsapp}`;
+            document.getElementById('setWhatsapp').value = settings.whatsapp;
+            document.getElementById('setUsdRate').value = settings.usdRate;
+            document.getElementById('setEurRate').value = settings.eurRate;
+            document.getElementById('setFeeDzd').value = settings.feeDzd;
+        }
+
+        function formatDZD(num) {
+            return Number(num).toLocaleString('en-US') + ' دج';
+        }
+
+        // -------- 5. Catalog Rendering & Filtering --------
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gold text-obsidian shadow-gold-glow';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10';
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            currentSearch = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function getBadgeClasses(color) {
+            const map = {
+                gold: 'bg-gold/20 text-gold border-gold/30',
+                cyan: 'bg-cyanx/20 text-cyanx border-cyanx/30',
+                emerald: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                orange: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
+                amber: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                purple: 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+            };
+            return map[color] || map.gold;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const empty = document.getElementById('emptyState');
+
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = !currentSearch || 
+                    p.title.toLowerCase().includes(currentSearch) || 
+                    p.desc.toLowerCase().includes(currentSearch) ||
+                    (p.badge && p.badge.toLowerCase().includes(currentSearch));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-gold/40 hover:-translate-y-1 transition-all duration-300 group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl ${p.category === 'imports' ? 'text-cyanx' : 'text-gold'} group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${p.icon || 'fa-star'}"></i>
+                            </div>
+                            ${p.badge ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${getBadgeClasses(p.badgeColor)}">${p.badge}</span>` : ''}
+                        </div>
+                        <h3 class="font-extrabold text-white text-base mb-1.5 leading-snug">${p.title}</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">${p.desc}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[10px] text-gray-400">السعر</span>
+                            <span class="text-lg font-black text-gold-gradient">${formatDZD(p.price)}</span>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold hover:text-obsidian text-white font-bold text-xs transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // -------- 6. Order by Link Calculator --------
+        function selectCalcPlatform(plat) {
+            calcPlatform = plat;
+            const ali = document.getElementById('platAli');
+            const temu = document.getElementById('platTemu');
+            const badge = document.getElementById('calcPlatformBadge');
+
+            if (plat === 'AliExpress') {
+                ali.className = 'py-3 px-4 rounded-xl border-2 border-orange-500 bg-orange-500/15 text-orange-300 font-bold text-sm flex items-center justify-center gap-2 transition-all';
+                temu.className = 'py-3 px-4 rounded-xl border border-white/10 bg-white/5 text-gray-300 font-bold text-sm flex items-center justify-center gap-2 transition-all hover:bg-white/10';
+                badge.className = 'px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 font-bold';
+                badge.textContent = 'AliExpress';
+            } else {
+                temu.className = 'py-3 px-4 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 transition-all';
+                ali.className = 'py-3 px-4 rounded-xl border border-white/10 bg-white/5 text-gray-300 font-bold text-sm flex items-center justify-center gap-2 transition-all hover:bg-white/10';
+                badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
+                badge.textContent = 'Temu';
+            }
+        }
+
+        function calculateImportPrice() {
+            const rawPrice = parseFloat(document.getElementById('calcPrice').value) || 0;
+            const currency = document.getElementById('calcCurrency').value;
+            const rate = currency === 'USD' ? Number(settings.usdRate) : Number(settings.eurRate);
+            const symbol = currency === 'USD' ? '$' : '€';
+
+            const baseDzd = Math.round(rawPrice * rate);
+            const feeDzd = rawPrice > 0 ? Number(settings.feeDzd) : 0;
+            const totalDzd = baseDzd + feeDzd;
+
+            document.getElementById('displayRate').textContent = `${rate} دج / ${symbol}`;
+            document.getElementById('displayBaseDzd').textContent = formatDZD(baseDzd);
+            document.getElementById('displayFeeDzd').textContent = formatDZD(feeDzd);
+            document.getElementById('displayTotalDzd').textContent = formatDZD(totalDzd);
+
+            return { rawPrice, currency, symbol, totalDzd };
+        }
+
+        function addCustomLinkToCart() {
+            const link = document.getElementById('calcLink').value.trim();
+            const name = document.getElementById('calcName').value.trim() || `منتج من ${calcPlatform}`;
+            const { totalDzd, rawPrice, symbol } = calculateImportPrice();
+
+            if (rawPrice <= 0) {
+                showToast('يرجى إدخال سعر المنتج أولاً', 'error');
+                return;
+            }
+
+            const customItem = {
+                id: 'custom-' + Date.now(),
+                title: `طلب بالرابط: ${name}`,
+                category: 'imports',
+                price: totalDzd,
+                qty: 1,
+                meta: `${calcPlatform} (${rawPrice}${symbol})${link ? ' - ' + link : ''}`
+            };
+
+            cart.push(customItem);
+            saveCart();
+            updateCartUI();
+            showToast('تمت إضافة طلب الرابط إلى السلة بنجاح!');
+            openCart();
+        }
+
+        function sendCustomLinkWhatsApp() {
+            const link = document.getElementById('calcLink').value.trim() || 'لم يُرفق رابط';
+            const name = document.getElementById('calcName').value.trim() || 'غير محدد';
+            const { rawPrice, symbol, totalDzd } = calculateImportPrice();
+
+            const msg = `مرحباً متجر نُخبة الجزائر 👋\nأريد طلب منتج بالرابط من *${calcPlatform}*:\n\n• *اسم/مواصفات المنتج:* ${name}\n• *الرابط:* ${link}\n• *السعر على المنصة:* ${rawPrice}${symbol}\n• *السعر التقديري بالدينار:* ${formatDZD(totalDzd)}\n\nأرجو تأكيد الطلب وتفاصيل الدفع.`;
+            window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // -------- 7. Shopping Cart Logic --------
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: prod.id,
+                    title: prod.title,
+                    category: prod.category,
+                    price: Number(prod.price),
+                    qty: 1
+                });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${prod.title}" إلى السلة`);
+        }
+
+        function changeQty(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('nukhba_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cartCountBadge').textContent = totalQty;
+            document.getElementById('cartSubtotal').textContent = formatDZD(subtotal);
+
+            const container = document.getElementById('cartItemsContainer');
+            const formSec = document.getElementById('checkoutFormSection');
+            const btn = document.getElementById('checkoutBtn');
+            const playerIdWrap = document.getElementById('playerIdWrapper');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fa-solid fa-cart-shopping text-4xl mb-3 opacity-40"></i>
+                        <p class="font-bold text-gray-300">السلة فارغة حالياً</p>
+                        <p class="text-xs mt-1">تصفح الباقات أو استخدم حاسبة طلب المنتجات بالرابط</p>
+                    </div>`;
+                formSec.classList.add('hidden');
+                btn.disabled = true;
+                return;
+            }
+
+            formSec.classList.remove('hidden');
+            btn.disabled = false;
+
+            const hasGameItem = cart.some(i => i.category === 'games' || i.category === 'efootball');
+            playerIdWrap.classList.toggle('hidden', !hasGameItem);
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <h5 class="text-sm font-bold text-white truncate">${item.title}</h5>
+                        ${item.meta ? `<p class="text-[11px] text-gray-400 truncate mt-0.5">${item.meta}</p>` : ''}
+                        <span class="text-xs font-extrabold text-gold">${formatDZD(item.price * item.qty)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs font-bold">-</button>
+                        <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                        <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs font-bold">+</button>
+                        <button onclick="removeItem(${idx})" class="w-7 h-7 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs mr-1 transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.remove('hidden');
+        }
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+        }
+
+        function submitOrderViaWhatsApp() {
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const wilaya = document.getElementById('custWilaya').value;
+            const payment = document.getElementById('custPayment').value;
+            const playerId = document.getElementById('custPlayerId').value.trim();
+
+            if (!name || !phone) {
+                showToast('يرجى إدخال الاسم الكامل ورقم الهاتف', 'error');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const itemsSummary = cart.map(i => `• ${i.title} (x${i.qty}) = ${formatDZD(i.price * i.qty)}${i.meta ? `\n   [${i.meta}]` : ''}`).join('\n');
+
+            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            const newOrder = {
+                id: orderId,
+                date: new Date().toLocaleString('ar-DZ'),
+                customer: name,
+                phone,
+                wilaya,
+                payment,
+                playerId: playerId || '-',
+                total: subtotal,
+                items: cart.map(i => `${i.title} (x${i.qty})`).join('، ')
+            };
+            orders.unshift(newOrder);
+            localStorage.setItem('nukhba_orders', JSON.stringify(orders));
+            updateOrdersCountBadge();
+
+            let msg = `طلب جديد من موقع *نُخبة الجزائر* 🛒\nرقم الطلب: *${orderId}*\n\n*المنتجات:*\n${itemsSummary}\n\n*المجموع الكلي:* ${formatDZD(subtotal)}\n\n*بيانات الزبون:*\n• الاسم: ${name}\n• الهاتف: ${phone}\n• الولاية: ${wilaya}\n• الدفع: ${payment}`;
+            if (playerId) msg += `\n• معرّف اللاعب (ID): ${playerId}`;
+
+            window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+            
+            cart = [];
+            saveCart();
+            updateCartUI();
+            closeCart();
+            showToast('تم حفظ الطلب وفتح واتساب لإرساله!');
+        }
+
+        // -------- 8. Admin Dashboard Logic --------
+        function openAdminModal() {
+            document.getElementById('adminOverlay').classList.remove('hidden');
+            renderAdminOrders();
+        }
+        function closeAdminModal() {
+            document.getElementById('adminOverlay').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            const tabs = {
+                settings: ['admTabSettings', 'admContentSettings'],
+                addProduct: ['admTabAdd', 'admContentAdd'],
+                orders: ['admTabOrders', 'admContentOrders']
+            };
+            Object.entries(tabs).forEach(([key, [btnId, contentId]]) => {
+                const btn = document.getElementById(btnId);
+                const content = document.getElementById(contentId);
+                if (key === tab) {
+                    btn.className = 'py-3 border-b-2 border-gold text-gold';
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-3 border-b-2 border-transparent text-gray-400 hover:text-white';
+                    content.classList.add('hidden');
+                }
+            });
+            if (tab === 'orders') renderAdminOrders();
+        }
+
+        function saveStoreSettings() {
+            settings.whatsapp = document.getElementById('setWhatsapp').value.trim().replace(/\D/g, '') || '213660000000';
+            settings.usdRate = Number(document.getElementById('setUsdRate').value) || 265;
+            settings.eurRate = Number(document.getElementById('setEurRate').value) || 285;
+            settings.feeDzd = Number(document.getElementById('setFeeDzd').value) || 400;
+
+            localStorage.setItem('nukhba_settings', JSON.stringify(settings));
+            applySettingsUI();
+            calculateImportPrice();
+            showToast('تم حفظ إعدادات المتجر وسعر الصرف بنجاح');
+        }
+
+        function addNewProduct() {
+            const title = document.getElementById('newProdTitle').value.trim();
+            const price = Number(document.getElementById('newProdPrice').value);
+            const category = document.getElementById('newProdCat').value;
+            const badge = document.getElementById('newProdBadge').value.trim() || 'جديد';
+            const desc = document.getElementById('newProdDesc').value.trim() || 'متوفر الآن للطلب السريع.';
+
+            if (!title || price <= 0) {
+                showToast('يرجى إدخال اسم المنتج والسعر الصحيح', 'error');
+                return;
+            }
+
+            const iconMap = { games: 'fa-gamepad', efootball: 'fa-coins', imports: 'fa-box-open' };
+            const colorMap = { games: 'cyan', efootball: 'gold', imports: 'orange' };
+
+            products.unshift({
+                id: 'prod-' + Date.now(),
+                title,
+                price,
+                category,
+                badge,
+                badgeColor: colorMap[category] || 'gold',
+                icon: iconMap[category] || 'fa-star',
+                desc
+            });
+
+            localStorage.setItem('nukhba_products', JSON.stringify(products));
+            renderProducts();
+            document.getElementById('newProdTitle').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdBadge').value = '';
+            document.getElementById('newProdDesc').value = '';
+            showToast('تمت إضافة المنتج الجديد إلى المتجر!');
+        }
+
+        function updateOrdersCountBadge() {
+            document.getElementById('ordersCountBadge').textContent = orders.length;
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('adminOrdersList');
+            if (orders.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">لا توجد طلبات مسجلة بعد.</div>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => `
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+                    <div class="flex items-center justify-between font-bold">
+                        <span class="text-gold">${o.id} — ${o.customer}</span>
+                        <span class="text-emerald-400">${formatDZD(o.total)}</span>
+                    </div>
+                    <div class="text-gray-300">${o.items}</div>
+                    <div class="text-gray-400 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                        <span><i class="fa-solid fa-phone ml-1"></i>${o.phone}</span>
+                        <span><i class="fa-solid fa-location-dot ml-1"></i>${o.wilaya}</span>
+                        <span><i class="fa-solid fa-wallet ml-1"></i>${o.payment}</span>
+                        ${o.playerId !== '-' ? `<span class="text-cyanx">ID: ${o.playerId}</span>` : ''}
+                    </div>
+                    <div class="text-[11px] text-gray-500 pt-1">${o.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function clearAllOrders() {
+            orders = [];
+            localStorage.setItem('nukhba_orders', JSON.stringify(orders));
+            updateOrdersCountBadge();
+            renderAdminOrders();
+            showToast('تم مسح سجل الطلبات');
+        }
+
+        // -------- 9. Toast Notification Helper --------
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600 border-rose-400/50' : 'bg-emerald-600 border-emerald-400/50';
+            toast.className = `toast-anim pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border text-white text-xs sm:text-sm font-bold shadow-2xl ${bg}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
